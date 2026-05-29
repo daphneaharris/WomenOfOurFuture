@@ -1,0 +1,198 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hot-pink: var(--hot-pink);
+  --color-baby-blue: var(--baby-blue);
+  --color-cream-paper: var(--cream-paper);
+  --color-ink: var(--ink);
+  --font-script: var(--font-script);
+  --font-display: var(--font-display);
+  --font-typewriter: var(--font-typewriter);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Zine palette: bubblegum pink, hot pink, baby blue, cream */
+  --background: oklch(0.95 0.04 350);            /* pale bubblegum pink */
+  --foreground: oklch(0.18 0.02 350);            /* near-black ink */
+  --ink: oklch(0.18 0.02 350);
+  --cream-paper: oklch(0.96 0.03 85);            /* aged paper */
+  --hot-pink: oklch(0.65 0.27 0);                /* magenta hot pink */
+  --baby-blue: oklch(0.82 0.1 215);
+
+  --card: oklch(0.97 0.025 80);
+  --card-foreground: oklch(0.18 0.02 350);
+  --popover: oklch(0.97 0.03 80);
+  --popover-foreground: oklch(0.18 0.02 350);
+
+  --primary: oklch(0.65 0.27 0);                 /* hot pink */
+  --primary-foreground: oklch(0.98 0.01 80);
+  --secondary: oklch(0.9 0.06 350);              /* candy pink */
+  --secondary-foreground: oklch(0.18 0.02 350);
+  --muted: oklch(0.92 0.04 350);
+  --muted-foreground: oklch(0.4 0.04 350);
+  --accent: oklch(0.82 0.1 215);                 /* baby blue */
+  --accent-foreground: oklch(0.18 0.02 350);
+  --destructive: oklch(0.6 0.25 25);
+  --destructive-foreground: oklch(0.98 0.01 80);
+  --border: oklch(0.18 0.02 350);
+  --input: oklch(0.85 0.04 350);
+  --ring: oklch(0.65 0.27 0);
+
+  --font-script: "Dancing Script", "Caveat", cursive;
+  --font-display: "Abril Fatface", "Playfair Display", serif;
+  --font-typewriter: "Special Elite", "Courier Prime", "Courier New", monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+.dark {
+  --background: oklch(0.18 0.02 350);
+  --foreground: oklch(0.95 0.04 350);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  /* Halftone dot texture overlay on background */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(oklch(0.18 0.02 350 / 0.08) 1px, transparent 1px);
+    background-size: 6px 6px;
+    opacity: 0.5;
+  }
+
+  body > * { position: relative; z-index: 1; }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; }
+}
+
+@layer utilities {
+  .font-script { font-family: var(--font-script); }
+  .font-display { font-family: var(--font-display); }
+  .font-typewriter { font-family: var(--font-typewriter); }
+
+  .text-hot-pink { color: var(--hot-pink); }
+  .bg-hot-pink { background-color: var(--hot-pink); }
+  .bg-baby-blue { background-color: var(--baby-blue); }
+  .bg-cream-paper { background-color: var(--cream-paper); }
+  .border-ink { border-color: var(--ink); }
+
+  /* Paper / tape / sticker effects */
+  .paper {
+    background-color: var(--cream-paper);
+    box-shadow: 2px 2px 0 0 var(--ink), 0 8px 24px -8px rgb(0 0 0 / 0.2);
+    border: 2px solid var(--ink);
+  }
+  .paper-pink {
+    background-color: oklch(0.88 0.08 350);
+    box-shadow: 3px 3px 0 0 var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .tape {
+    position: absolute;
+    background: oklch(0.95 0.04 200 / 0.7);
+    border: 1px dashed oklch(0.3 0.05 200 / 0.3);
+    width: 80px;
+    height: 22px;
+  }
+
+  .halftone {
+    background-image: radial-gradient(currentColor 1.5px, transparent 1.5px);
+    background-size: 5px 5px;
+  }
+
+  .stripes-pink {
+    background-image: repeating-linear-gradient(
+      90deg,
+      oklch(0.88 0.1 350) 0,
+      oklch(0.88 0.1 350) 16px,
+      oklch(0.96 0.03 85) 16px,
+      oklch(0.96 0.03 85) 32px
+    );
+  }
+
+  /* Star burst (CSS clip-path) */
+  .starburst {
+    clip-path: polygon(
+      50% 0%, 60% 35%, 98% 35%, 68% 57%,
+      79% 91%, 50% 70%, 21% 91%, 32% 57%,
+      2% 35%, 40% 35%
+    );
+  }
+
+  /* Animations */
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+    100% { opacity: 1; transform: scale(1) rotate(var(--rot, 0deg)); }
+  }
+  .animate-pop { animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+    50% { transform: translateY(-6px) rotate(var(--rot, 0deg)); }
+  }
+  .animate-float { animation: float-soft 4s ease-in-out infinite; }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  .animate-wiggle { animation: wiggle 3s ease-in-out infinite; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.7s ease-out both; }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .animate-fade-in { animation: fade-in 0.8s ease-out both; }
+
+  @keyframes bounce-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  .animate-bounce-soft { animation: bounce-soft 2s ease-in-out infinite; }
+}
